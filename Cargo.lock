@@ -156,7 +156,7 @@ version = "0.1.4"
 dependencies = [
  "cc",
  "widestring",
- "windows 0.61.3",
+ "windows 0.101.0",
 ]
 
 [[package]]
