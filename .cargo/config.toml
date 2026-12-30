@@ -7,5 +7,12 @@ rustflags = [
 ]
 
 [unstable]
-build-std          = ["alloc", "core", "panic_abort", "proc_macro", "std"]
+build-std = [
+    "alloc",
+    "compiler_builtins",
+    "core",
+    "panic_abort",
+    "proc_macro",
+    "std",
+]
 build-std-features = ["default", "optimize_for_size"]
