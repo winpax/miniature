@@ -17,18 +17,24 @@ panic         = "abort"
 strip         = true
 
 [profile.dev]
-lto   = true
-panic = "abort"
+codegen-units = 1
+incremental   = false
+lto           = true
+opt-level     = 1
+panic         = "abort"
+strip         = true
 
 # this fixes some undefined symbol errors that occur when running in the dev profile
-[profile.dev.package.'*']
+[profile.dev.package."*"]
 opt-level = 3
 
-[features]
-nocrt = ["common/crt_functions"]
+[profile.dev.package.common]
+opt-level = 3
 
 [dependencies]
-common = { path = "./common", default-features = false }
+common = { path = "./common", default-features = false, features = [
+    "crt_functions",
+] }
 widestring = { version = "1.2", default-features = false, features = ["alloc"] }
 windows = { version = "0.101", default-features = false, features = [
     "Win32_Security",
@@ -45,6 +51,5 @@ windows = { version = "0.101", default-features = false, features = [
 ] }
 
 [build-dependencies]
-cc     = "1.2"
 which  = "8.0"
 winres = "0.1"

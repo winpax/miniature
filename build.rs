@@ -4,7 +4,6 @@ include!("./src/resource/ids.rs");
 fn main() {
     println!("cargo:rustc-link-arg=/SUBSYSTEM:console");
     println!("cargo:rustc-link-arg=/ENTRY:entry");
-    #[cfg(feature = "nocrt")]
     println!("cargo:rustc-link-arg=/nodefaultlib");
 
     #[cfg(debug_assertions)]

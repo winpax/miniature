@@ -1,2 +1,2 @@
 [tasks.release]
-run = "cargo b -r --features nocrt"
+run = "cargo b -r"
