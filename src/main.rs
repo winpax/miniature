@@ -4,8 +4,6 @@
 #![no_std]
 #![feature(rustc_private)]
 
-extern crate compiler_builtins_but_not_named_that;
-
 extern crate alloc;
 
 use widestring::WideCString;

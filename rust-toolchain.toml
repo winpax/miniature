@@ -1,9 +1,9 @@
 [toolchain]
-channel = "nightly-2025-08-04"
-components = ["rust-src", "rustfmt", "clippy"]
+channel = "nightly-2026-12-29"
+components = ["clippy", "rust-src", "rustfmt"]
 profile = "minimal"
 targets = [
-    "x86_64-pc-windows-msvc",
-    "i686-pc-windows-msvc",
     "aarch64-pc-windows-msvc",
+    "i686-pc-windows-msvc",
+    "x86_64-pc-windows-msvc",
 ]

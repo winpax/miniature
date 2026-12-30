@@ -51,5 +51,30 @@ fn fma_generic<T: Float>(x: T, y: T, z: T) -> T {
     }
 }
 
+#[unsafe(no_mangle)]
+#[allow(suspicious_runtime_symbol_definitions)]
+unsafe extern "C" fn memcpy(dest: *mut u8, src: *const u8, count: usize) -> *mut u8 {
+    let mut i = 0;
+    while i < count {
+        let byte = unsafe { core::ptr::read_volatile(src.add(i)) };
+        unsafe { core::ptr::write_volatile(dest.add(i), byte) };
+        i += 1;
+    }
+    dest
+}
+
+#[unsafe(no_mangle)]
+#[allow(suspicious_runtime_symbol_definitions)]
+unsafe extern "C" fn memset(dest: *mut u8, value: core::ffi::c_int, count: usize) -> *mut u8 {
+    #[allow(clippy::cast_sign_loss, clippy::cast_possible_truncation)]
+    let byte = value as u8;
+    let mut i = 0;
+    while i < count {
+        unsafe { core::ptr::write_volatile(dest.add(i), byte) };
+        i += 1;
+    }
+    dest
+}
+
 #[cfg(target_pointer_width = "32")]
 mod x86;
