@@ -87,6 +87,6 @@ impl ExeType {
     }
 }
 
-const MZ: u16 = u16::from_le_bytes([b'M', b'Z']);
-const PE: u16 = u16::from_le_bytes([b'P', b'E']);
-const NE: u16 = u16::from_le_bytes([b'N', b'E']);
+const MZ: u16 = u16::from_le_bytes(*b"MZ");
+const PE: u16 = u16::from_le_bytes(*b"PE");
+const NE: u16 = u16::from_le_bytes(*b"NE");

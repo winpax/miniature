@@ -4,14 +4,16 @@ include!("./src/resource/ids.rs");
 fn main() {
     println!("cargo:rustc-link-arg=/SUBSYSTEM:console");
     println!("cargo:rustc-link-arg=/ENTRY:entry");
+    #[cfg(feature = "nocrt")]
     println!("cargo:rustc-link-arg=/nodefaultlib");
 
     #[cfg(debug_assertions)]
     {
         use std::{env, path::PathBuf};
 
-        let exe_path = PathBuf::from(env::var("DEBUG_SHIM_TARGET").unwrap_or("echo".to_string()));
-        let args = env::var("DEBUG_SHIM_ARGS").unwrap_or("miniature called how cool".to_string());
+        let exe_path = PathBuf::from(env::var("DEBUG_SHIM_TARGET").unwrap_or("cmd".to_string()));
+        let args =
+            env::var("DEBUG_SHIM_ARGS").unwrap_or("/c echo miniature called how cool".to_string());
 
         println!("cargo:rerun-if-env-changed=DEBUG_SHIM_TARGET");
         println!("cargo:rerun-if-env-changed=DEBUG_SHIM_ARGS");
